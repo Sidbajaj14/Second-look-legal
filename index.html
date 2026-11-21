@@ -3,34 +3,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Second Look</title>
-<meta name="description" content="A second opinion on your outfit, before you walk out the door.">
+<title>Second Look: outfit feedback for guys</title>
+<meta name="description" content="Snap your outfit, say where you're headed, and Second Look shows you exactly what to change. Join the waitlist.">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://secondlookai.app/">
+<meta property="og:title" content="Second Look: see exactly what to change">
+<meta property="og:description" content="Snap your outfit, say where you're headed, and Second Look shows you exactly what to change. Join the waitlist.">
+<meta property="og:image" content="https://secondlookai.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-body { font-family: -apple-system, Georgia, serif; max-width: 700px; margin: 60px auto; padding: 0 24px; line-height: 1.6; color: #1a1a1a; }
-h1 { font-size: 28px; margin-bottom: 4px; }
-h2 { font-size: 19px; margin-top: 36px; border-top: 1px solid #ddd; padding-top: 24px; }
-p, li { font-size: 16px; }
-a { color: #1F3BE0; }
-strong { font-weight: 600; }
-.icon { width: 88px; height: 88px; display: block; margin-bottom: 20px; }
-.lede { font-size: 19px; color: #555; margin-top: 4px; }
-nav { margin-top: 36px; border-top: 1px solid #ddd; padding-top: 24px; }
-nav a { margin-right: 20px; }
+:root {
+  --bg: #F7F6F3;
+  --ink: #111111;
+  --muted: #66645F;
+  --line: #E4E2DC;
+  --card: #FFFFFF;
+  --dark: #111111;
+  --ok: #1E7A3C;
+  --err: #B3261E;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 20px 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+
+.hero { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; padding: 24px 0 56px; }
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.1fr 0.9fr; gap: 56px; padding: 48px 0 88px; }
+}
+.eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+h1 { font-weight: 800; font-size: clamp(40px, 8.5vw, 68px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 18px; }
+.lede { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); margin: 0 0 28px; max-width: 30em; }
+
+form.join { display: flex; flex-wrap: wrap; gap: 10px; max-width: 480px; }
+form.join input[type=email] {
+  flex: 1 1 220px; min-width: 0;
+  font: inherit; font-size: 17px;
+  padding: 15px 16px;
+  border: 1.5px solid var(--line); border-radius: 12px;
+  background: var(--card); color: var(--ink);
+  outline: none;
+}
+form.join input[type=email]:focus { border-color: var(--ink); }
+form.join button {
+  flex: 0 0 auto;
+  font: inherit; font-size: 17px; font-weight: 600;
+  padding: 15px 22px;
+  border: 0; border-radius: 12px;
+  background: var(--ink); color: #fff;
+  cursor: pointer;
+}
+form.join button:disabled { opacity: 0.6; cursor: default; }
+@media (max-width: 480px) { form.join button { flex: 1 1 100%; } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.note { font-size: 14px; color: var(--muted); margin: 12px 0 0; min-height: 21px; }
+.note.ok { color: var(--ok); font-weight: 600; }
+.note.err { color: var(--err); }
+.done { display: none; max-width: 480px; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.done strong { display: block; font-size: 18px; margin-bottom: 4px; }
+.done p { margin: 0; color: var(--muted); }
+.joined form.join, .joined .note { display: none; }
+.joined .done { display: block; }
+
+.shot { background: var(--dark); border-radius: 28px; padding: 18px 18px 0; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.hero .shot { width: 100%; max-width: 340px; margin: 0 auto; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.45); }
+
+section.how { padding: 56px 0; border-top: 1px solid var(--line); }
+h2 { font-weight: 800; font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 32px; }
+.steps { display: grid; grid-template-columns: 1fr; gap: 40px; }
+@media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+.step .shot { max-width: 300px; margin: 0 auto 16px; border-radius: 22px; padding: 14px 14px 0; }
+.step h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 4px; }
+.step p { margin: 0; color: var(--muted); }
+.num { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+section.again { padding: 56px 0 64px; border-top: 1px solid var(--line); }
+section.again h2 { margin-bottom: 12px; }
+section.again .lede { margin-bottom: 22px; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 14px; }
+footer nav a { color: var(--ink); }
+footer p { margin: 0 0 8px; max-width: 46em; }
 </style>
 </head>
 <body>
-<img class="icon" src="icon.png" alt="Second Look">
-<h1>Second Look</h1>
-<p class="lede">A second opinion on your outfit, before you walk out the door.</p>
-<p>Take a photo of your outfit, pick where you're headed, and Second Look tells
-you what to change, if anything, before you go.</p>
-<p>Coming soon to the App Store, for iPhone, in the United States.</p>
-<nav>
-<a href="support/">Support</a>
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="terms-of-service.html">Terms of Service</a>
-</nav>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="">Second Look</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Coming soon to iPhone</p>
+        <h1>See exactly what to change.</h1>
+        <p class="lede">Snap your outfit, say where you're headed, and Second Look tells you exactly what to swap before you walk out the door. Made for guys.</p>
+        <div class="signup">
+          <form class="join" novalidate>
+            <input type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required aria-label="Your email">
+            <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+            <button type="submit">Join the waitlist</button>
+          </form>
+          <p class="note" role="status">One email when we launch. No spam.</p>
+          <div class="done" role="status">
+            <strong>You're on the list.</strong>
+            <p>We'll email you the day Second Look hits the App Store.</p>
+          </div>
+        </div>
+      </div>
+      <div class="shot"><img src="img/result.jpg" alt="Second Look result screen: swap the light-wash jeans for dark jeans, swap the sneakers for clean white leather sneakers or dark brown loafers." width="665" height="1400"></div>
+    </section>
+  </div>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="shot"><img src="img/home.jpg" alt="Second Look camera screen with a Take Photo button" width="665" height="585" loading="lazy"></div>
+          <span class="num">1</span>
+          <h3>Snap your outfit</h3>
+          <p>A mirror selfie or a full-body photo.</p>
+        </div>
+        <div class="step">
+          <div class="shot"><img src="img/headed.jpg" alt="Picking where you're headed: smart casual, night out, business casual and more" width="665" height="693" loading="lazy"></div>
+          <span class="num">2</span>
+          <h3>Say where you're headed</h3>
+          <p>A date, a night out, work, a wedding.</p>
+        </div>
+        <div class="step">
+          <div class="shot"><img src="img/retake.jpg" alt="Exact swaps for each piece of the outfit" width="665" height="714" loading="lazy"></div>
+          <span class="num">3</span>
+          <h3>Get exact swaps, not a score</h3>
+          <p>Which piece to change, what to wear instead, and why.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="again">
+    <div class="wrap">
+      <h2>Be first when it drops.</h2>
+      <p class="lede">Join the waitlist and we'll tell you the day it's on the App Store.</p>
+      <div class="signup">
+        <form class="join" novalidate>
+          <input type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required aria-label="Your email">
+          <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+          <button type="submit">Join the waitlist</button>
+        </form>
+        <p class="note" role="status">One email when we launch. No spam.</p>
+        <div class="done" role="status">
+          <strong>You're on the list.</strong>
+          <p>We'll email you the day Second Look hits the App Store.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="support/">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+    </nav>
+    <p>Waitlist: we keep your email and which link you came from, only to tell you when Second Look launches. To be removed, email <a href="mailto:support@secondlookai.app">support@secondlookai.app</a>.</p>
+    <p>For iPhone, in the United States, for ages 16 and up.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Paste the Google Apps Script web app URL here (it ends in /exec).
+  var WAITLIST_URL = "https://script.google.com/macros/s/AKfycbyg4sbomFoeWouQiOTuiKxHwnxF9Z7XqtxbWLH-1Cc6JsllYqhFAp5jlka2iW9N1w94/exec";
+
+  var params = new URLSearchParams(location.search);
+  var ref = (params.get("ref") || params.get("utm_source") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "direct";
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function alreadyJoined() {
+    try { return localStorage.getItem("sl_waitlist") === "1"; } catch (e) { return false; }
+  }
+  function markJoined() {
+    try { localStorage.setItem("sl_waitlist", "1"); } catch (e) {}
+    document.querySelectorAll(".signup").forEach(function (s) { s.classList.add("joined"); });
+  }
+  if (alreadyJoined()) markJoined();
+
+  document.querySelectorAll(".signup").forEach(function (box) {
+    var form = box.querySelector("form");
+    var note = box.querySelector(".note");
+    var btn = form.querySelector("button");
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var email = form.email.value.trim();
+      note.className = "note";
+      if (!EMAIL.test(email) || email.length > 254) {
+        note.textContent = "Enter a valid email.";
+        note.className = "note err";
+        form.email.focus();
+        return;
+      }
+      if (form.website.value) { markJoined(); return; }
+      if (!WAITLIST_URL) {
+        note.textContent = "Signups open in a moment. Try again soon.";
+        note.className = "note err";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Joining...";
+      var body = new URLSearchParams({ email: email, ref: ref, page: location.pathname });
+      fetch(WAITLIST_URL, { method: "POST", mode: "no-cors", body: body })
+        .then(function () { markJoined(); })
+        .catch(function () {
+          note.textContent = "Something went wrong. Try again.";
+          note.className = "note err";
+        })
+        .finally(function () {
+          btn.disabled = false;
+          btn.textContent = "Join the waitlist";
+        });
+    });
+  });
+})();
+</script>
 </body>
 </html>
