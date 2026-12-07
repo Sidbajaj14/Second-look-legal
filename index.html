@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Second Look: outfit feedback for guys</title>
-<meta name="description" content="Snap your outfit, say where you're headed, and Second Look shows you exactly what to change. Join the waitlist.">
+<meta name="description" content="Snap your outfit, say where you're headed, and Second Look shows you exactly what to change. Out now on the App Store.">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://secondlookai.app/">
 <meta property="og:title" content="Second Look: see exactly what to change">
-<meta property="og:description" content="Snap your outfit, say where you're headed, and Second Look shows you exactly what to change. Join the waitlist.">
+<meta property="og:description" content="Snap your outfit, say where you're headed, and Second Look shows you exactly what to change. Out now on the App Store.">
 <meta property="og:image" content="https://secondlookai.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
@@ -73,6 +73,8 @@ form.join button {
 }
 form.join button:disabled { opacity: 0.6; cursor: default; }
 @media (max-width: 480px) { form.join button { flex: 1 1 100%; } }
+.store { display: inline-block; margin: 14px; margin-left: 0; line-height: 0; }
+.store img { display: block; height: 54px; width: auto; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .note { font-size: 14px; color: var(--muted); margin: 12px 0 0; min-height: 21px; }
 .note.ok { color: var(--ok); font-weight: 600; }
@@ -117,21 +119,10 @@ footer p { margin: 0 0 8px; max-width: 46em; }
   <div class="wrap">
     <section class="hero">
       <div>
-        <p class="eyebrow">Coming soon to iPhone</p>
+        <p class="eyebrow">Out now on iPhone</p>
         <h1>See exactly what to change.</h1>
         <p class="lede">Snap your outfit, say where you're headed, and Second Look tells you exactly what to swap before you walk out the door. Made for guys.</p>
-        <div class="signup">
-          <form class="join" novalidate>
-            <input type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required aria-label="Your email">
-            <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
-            <button type="submit">Join the waitlist</button>
-          </form>
-          <p class="note" role="status">One email when we launch. No spam.</p>
-          <div class="done" role="status">
-            <strong>You're on the list.</strong>
-            <p>We'll email you the day Second Look hits the App Store.</p>
-          </div>
-        </div>
+        <a class="store" href="https://apps.apple.com/us/app/second-look-outfit-check/id6813680509" aria-label="Download Second Look on the App Store"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
       </div>
       <div class="shot"><img src="img/result.jpg" alt="Second Look result screen: swap the light-wash jeans for dark jeans, swap the sneakers for clean white leather sneakers or dark brown loafers." width="665" height="1400"></div>
     </section>
@@ -165,20 +156,9 @@ footer p { margin: 0 0 8px; max-width: 46em; }
 
   <section class="again">
     <div class="wrap">
-      <h2>Be first when it drops.</h2>
-      <p class="lede">Join the waitlist and we'll tell you the day it's on the App Store.</p>
-      <div class="signup">
-        <form class="join" novalidate>
-          <input type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required aria-label="Your email">
-          <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
-          <button type="submit">Join the waitlist</button>
-        </form>
-        <p class="note" role="status">One email when we launch. No spam.</p>
-        <div class="done" role="status">
-          <strong>You're on the list.</strong>
-          <p>We'll email you the day Second Look hits the App Store.</p>
-        </div>
-      </div>
+      <h2>Check your outfit before you head out.</h2>
+      <p class="lede">Second Look is out now on the App Store.</p>
+      <a class="store" href="https://apps.apple.com/us/app/second-look-outfit-check/id6813680509" aria-label="Download Second Look on the App Store"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
     </div>
   </section>
 </main>
@@ -190,65 +170,10 @@ footer p { margin: 0 0 8px; max-width: 46em; }
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="terms-of-service.html">Terms of Service</a>
     </nav>
-    <p>Waitlist: we keep your email and which link you came from, only to tell you when Second Look launches. To be removed, email <a href="mailto:support@secondlookai.app">support@secondlookai.app</a>.</p>
+    <p>Waitlist: if you joined before launch, we keep your email and which link you came from only to tell you about Second Look. To be removed, email <a href="mailto:support@secondlookai.app">support@secondlookai.app</a>.</p>
     <p>For iPhone, in the United States, for ages 16 and up.</p>
   </div>
 </footer>
 
-<script>
-(function () {
-  // Paste the Google Apps Script web app URL here (it ends in /exec).
-  var WAITLIST_URL = "https://script.google.com/macros/s/AKfycbyg4sbomFoeWouQiOTuiKxHwnxF9Z7XqtxbWLH-1Cc6JsllYqhFAp5jlka2iW9N1w94/exec";
-
-  var params = new URLSearchParams(location.search);
-  var ref = (params.get("ref") || params.get("utm_source") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "direct";
-  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-  function alreadyJoined() {
-    try { return localStorage.getItem("sl_waitlist") === "1"; } catch (e) { return false; }
-  }
-  function markJoined() {
-    try { localStorage.setItem("sl_waitlist", "1"); } catch (e) {}
-    document.querySelectorAll(".signup").forEach(function (s) { s.classList.add("joined"); });
-  }
-  if (alreadyJoined()) markJoined();
-
-  document.querySelectorAll(".signup").forEach(function (box) {
-    var form = box.querySelector("form");
-    var note = box.querySelector(".note");
-    var btn = form.querySelector("button");
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var email = form.email.value.trim();
-      note.className = "note";
-      if (!EMAIL.test(email) || email.length > 254) {
-        note.textContent = "Enter a valid email.";
-        note.className = "note err";
-        form.email.focus();
-        return;
-      }
-      if (form.website.value) { markJoined(); return; }
-      if (!WAITLIST_URL) {
-        note.textContent = "Signups open in a moment. Try again soon.";
-        note.className = "note err";
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = "Joining...";
-      var body = new URLSearchParams({ email: email, ref: ref, page: location.pathname });
-      fetch(WAITLIST_URL, { method: "POST", mode: "no-cors", body: body })
-        .then(function () { markJoined(); })
-        .catch(function () {
-          note.textContent = "Something went wrong. Try again.";
-          note.className = "note err";
-        })
-        .finally(function () {
-          btn.disabled = false;
-          btn.textContent = "Join the waitlist";
-        });
-    });
-  });
-})();
-</script>
 </body>
 </html>
