@@ -2,178 +2,542 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Second Look: outfit feedback for guys</title>
-<meta name="description" content="Snap your outfit, say where you're headed, and Second Look shows you exactly what to change. Out now on the App Store.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Second Look: Outfit Check for Guys</title>
+<meta name="description" content="Snap your outfit, say where you're headed, and get the exact swaps that make it better. Not a score. Free to try on iPhone.">
+<meta name="apple-itunes-app" content="app-id=6813680509">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://secondlookai.app/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Second Look">
 <meta property="og:url" content="https://secondlookai.app/">
-<meta property="og:title" content="Second Look: see exactly what to change">
-<meta property="og:description" content="Snap your outfit, say where you're headed, and Second Look shows you exactly what to change. Out now on the App Store.">
-<meta property="og:image" content="https://secondlookai.app/img/og.jpg">
+<meta property="og:title" content="Second Look: Outfit Check for Guys">
+<meta property="og:description" content="Snap your outfit, say where you're headed, and get the exact swaps that make it better. Not a score. Free to try on iPhone.">
+<meta property="og:image" content="https://secondlookai.app/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A guy in a grey hoodie and light-wash jeans with three suggested swaps, next to the headline Know it works before you walk out.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<meta name="twitter:title" content="Second Look: Outfit Check for Guys">
+<meta name="twitter:description" content="Snap your outfit, say where you're headed, and get the exact swaps that make it better. Not a score. Free to try on iPhone.">
+<meta name="twitter:image" content="https://secondlookai.app/img/og-home.jpg">
+<meta name="twitter:image:alt" content="A guy in a grey hoodie and light-wash jeans with three suggested swaps, next to the headline Know it works before you walk out.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/hoodie-640.webp 640w, img/hoodie-896.webp 896w" imagesizes="(min-width: 900px) 520px, 100vw" fetchpriority="high">
+<script>document.documentElement.className += ' js';</script>
 <style>
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/inter-400.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url(fonts/inter-600.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; font-style: normal; font-display: swap; src: url(fonts/inter-800.woff2) format("woff2"); }
+
 :root {
-  --bg: #F7F6F3;
-  --ink: #111111;
-  --muted: #66645F;
-  --line: #E4E2DC;
+  --ink: #141310;
+  --paper: #F3F0E9;
+  --paper-2: #EAE6DC;
   --card: #FFFFFF;
-  --dark: #111111;
-  --ok: #1E7A3C;
-  --err: #B3261E;
+  --muted: #5F5B53;
+  --line: #DEDAD0;
+  --olive: #59612F;
+  --olive-soft: #E6E7D6;
+  --pad: 20px;
+  --max: 1200px;
+  --radius: 16px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font);
+  font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+:focus-visible { outline: 3px solid var(--olive); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-header { padding: 20px 0; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
-.brand img { width: 32px; height: 32px; border-radius: 8px; }
+h1, h2, h3 { font-weight: 800; margin: 0; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+h2 { font-size: clamp(32px, 7.6vw, 60px); line-height: 1.02; letter-spacing: -0.04em; max-width: 14em; }
+.kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.lede { font-size: clamp(17px, 2.2vw, 21px); line-height: 1.45; color: var(--muted); margin: 16px 0 0; max-width: 32em; }
+section.band { padding: 76px 0; }
+@media (min-width: 900px) { section.band { padding: 128px 0; } }
 
-.hero { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; padding: 24px 0 56px; }
-@media (min-width: 860px) {
-  .hero { grid-template-columns: 1.1fr 0.9fr; gap: 56px; padding: 48px 0 88px; }
-}
-.eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-h1 { font-weight: 800; font-size: clamp(40px, 8.5vw, 68px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 18px; }
-.lede { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); margin: 0 0 28px; max-width: 30em; }
+/* App Store badge */
+.store { display: inline-block; line-height: 0; border-radius: 9px; }
+.store img { height: 52px; width: auto; }
+.small { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
 
-form.join { display: flex; flex-wrap: wrap; gap: 10px; max-width: 480px; }
-form.join input[type=email] {
-  flex: 1 1 220px; min-width: 0;
-  font: inherit; font-size: 17px;
-  padding: 15px 16px;
-  border: 1.5px solid var(--line); border-radius: 12px;
+/* 1. Top bar */
+.bar { position: sticky; top: 0; z-index: 20; transition: background-color .25s ease, box-shadow .25s ease; }
+.bar.scrolled { background: rgba(243, 240, 233, 0.9); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); box-shadow: 0 1px 0 var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; text-decoration: none; }
+.brand img { width: 26px; height: 26px; border-radius: 7px; }
+.get { display: inline-flex; align-items: center; height: 34px; padding: 0 15px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; letter-spacing: -0.005em; }
+.get:hover { background: #2a2823; }
+
+/* 2. Hero */
+.hero { --h: clamp(270px, calc(100svh - 408px), 520px); padding: 10px 0 40px; }
+.hero .wrap { display: grid; grid-template-areas: "text" "photo" "cta"; }
+.hero-text { grid-area: text; }
+.hero-cta { grid-area: cta; margin-top: 16px; }
+.hero .kicker { margin-bottom: 10px; color: var(--olive); }
+h1 { font-size: clamp(38px, 10.2vw, 92px); line-height: 0.97; letter-spacing: -0.045em; max-width: 9.5em; }
+.hero .lede { font-size: 15.5px; line-height: 1.42; margin-top: 12px; max-width: 30em; }
+.hero-cta .small { margin-top: 7px; font-size: 13px; }
+
+.photo { position: relative; margin: 0; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; border-radius: 6px; background: var(--paper-2); }
+.hero .photo { grid-area: photo; margin: 14px auto 0; width: min(calc(100% + 16px), calc(var(--h) * 0.79)); height: var(--h); justify-self: center; }
+.tag { position: absolute; top: 10px; left: 10px; z-index: 2; background: rgba(20, 19, 16, 0.86); color: #fff; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; letter-spacing: -0.005em; }
+.chip {
+  position: absolute; z-index: 2; top: var(--y); transform: translateY(-50%);
+  width: max-content; max-width: 118px;
   background: var(--card); color: var(--ink);
-  outline: none;
+  border-radius: 10px; padding: 7px 10px 8px;
+  box-shadow: 0 6px 20px -6px rgba(20, 19, 16, 0.35), 0 0 0 1px rgba(20, 19, 16, 0.06);
+  font-size: 12.5px; line-height: 1.2;
 }
-form.join input[type=email]:focus { border-color: var(--ink); }
-form.join button {
-  flex: 0 0 auto;
-  font: inherit; font-size: 17px; font-weight: 600;
-  padding: 15px 22px;
-  border: 0; border-radius: 12px;
-  background: var(--ink); color: #fff;
-  cursor: pointer;
+.chip small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 2px; }
+.chip b { display: block; font-weight: 800; letter-spacing: -0.01em; }
+.arrow { color: var(--olive); font-weight: 800; }
+.chip::before { content: ""; position: absolute; top: 50%; width: 10px; height: 10px; background: var(--card); transform: translateY(-50%) rotate(45deg); }
+.chip.r { right: 6px; }
+.chip.r::before { left: -4px; }
+.chip.l { left: 6px; }
+.chip.l::before { right: -4px; }
+
+@media (min-width: 900px) {
+  .hero { padding: 40px 0 96px; }
+  .hero .wrap { grid-template-columns: 1fr 520px; grid-template-areas: "text photo" "cta photo"; column-gap: 72px; align-items: end; }
+  .hero-text { align-self: end; }
+  .hero-cta { align-self: start; margin-top: 32px; }
+  .hero .lede { font-size: 21px; margin-top: 24px; }
+  .hero .kicker { font-size: 13px; margin-bottom: 18px; }
+  .hero .photo { width: 520px; height: 693px; margin: 0; }
+  .store img { height: 56px; }
+  .hero-cta .small { font-size: 14px; }
+  .chip { max-width: 160px; font-size: 14px; padding: 9px 12px 10px; }
+  .chip small { font-size: 11.5px; }
+  .chip.r { right: 14px; }
+  .chip.l { left: 14px; }
+  .tag { top: 14px; left: 14px; font-size: 13px; padding: 7px 12px; }
 }
-form.join button:disabled { opacity: 0.6; cursor: default; }
-@media (max-width: 480px) { form.join button { flex: 1 1 100%; } }
-.store { display: inline-block; margin: 14px; margin-left: 0; line-height: 0; }
-.store img { display: block; height: 54px; width: auto; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.note { font-size: 14px; color: var(--muted); margin: 12px 0 0; min-height: 21px; }
-.note.ok { color: var(--ok); font-weight: 600; }
-.note.err { color: var(--err); }
-.done { display: none; max-width: 480px; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-.done strong { display: block; font-size: 18px; margin-bottom: 4px; }
-.done p { margin: 0; color: var(--muted); }
-.joined form.join, .joined .note { display: none; }
-.joined .done { display: block; }
 
-.shot { background: var(--dark); border-radius: 28px; padding: 18px 18px 0; overflow: hidden; }
-.shot img { display: block; width: 100%; height: auto; }
-.hero .shot { width: 100%; max-width: 340px; margin: 0 auto; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.45); }
+/* 3. The moment */
+.moment { background: var(--card); }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 36px 0 0; padding: 0; list-style: none; }
+.options li { background: var(--paper); border-radius: 14px; padding: 16px 15px 18px; font-size: 15px; line-height: 1.38; color: var(--muted); }
+.options b { display: block; color: var(--ink); font-size: 16px; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 6px; }
+.closer { font-size: clamp(22px, 4.2vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin: 36px 0 0; }
+@media (min-width: 900px) {
+  .options { grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+  .options li { padding: 24px 22px 28px; font-size: 16px; }
+  .options b { font-size: 18px; }
+  .closer { margin-top: 56px; }
+}
 
-section.how { padding: 56px 0; border-top: 1px solid var(--line); }
-h2 { font-weight: 800; font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 32px; }
-.steps { display: grid; grid-template-columns: 1fr; gap: 40px; }
-@media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
-.step .shot { max-width: 300px; margin: 0 auto 16px; border-radius: 22px; padding: 14px 14px 0; }
-.step h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 4px; }
-.step p { margin: 0; color: var(--muted); }
-.num { font-size: 13px; font-weight: 600; color: var(--muted); }
+/* 4. How it works */
+.steps {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: 12px;
+  margin: 36px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 6px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad);
+  list-style: none; scrollbar-width: none;
+}
+.steps::-webkit-scrollbar { display: none; }
+.step { scroll-snap-align: start; background: var(--card); border-radius: var(--radius); padding: 12px 12px 20px; display: flex; flex-direction: column; }
+.step img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--paper-2); }
+.num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--olive-soft); color: var(--olive); font-size: 13px; font-weight: 800; margin: 18px 6px 10px; }
+.step h3 { font-size: 21px; letter-spacing: -0.03em; line-height: 1.15; margin: 0 6px; }
+.step p { margin: 6px 6px 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.swipe { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+@media (min-width: 900px) {
+  .steps { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 56px 0 0; padding: 0; overflow: visible; }
+  .step { padding: 14px 14px 26px; }
+  .step h3 { font-size: 24px; }
+  .step p { font-size: 16px; }
+  .swipe { display: none; }
+}
 
-section.again { padding: 56px 0 64px; border-top: 1px solid var(--line); }
-section.again h2 { margin-bottom: 12px; }
-section.again .lede { margin-bottom: 22px; }
+/* Result cards (match the app) */
+.swap { background: var(--card); border-radius: 14px; padding: 15px 16px 16px; box-shadow: 0 1px 2px rgba(20, 19, 16, 0.05), 0 8px 24px -16px rgba(20, 19, 16, 0.25); }
+.swap h3, .swap h4 { margin: 0; text-wrap: initial; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; }
+.swap .cat { display: inline-block; margin: 6px 0 8px; padding: 3px 8px; border-radius: 999px; background: #F0EFEC; color: #5C5A55; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.swap .do { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.swap .why { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
 
-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 14px; }
-footer nav a { color: var(--ink); }
-footer p { margin: 0 0 8px; max-width: 46em; }
+/* 5. Same outfit, different answer */
+.same { background: var(--paper-2); }
+.same-grid { display: grid; gap: 16px; margin-top: 36px; }
+.same .photo { width: 62%; max-width: 300px; aspect-ratio: 3 / 4; margin: 0 auto 8px; }
+.panel { background: var(--paper); border-radius: 20px; padding: 18px 14px 14px; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 2px 14px; }
+.panel-head h3 { font-size: 20px; letter-spacing: -0.03em; }
+.occ { font-size: 13px; font-weight: 600; color: var(--olive); }
+.panel .stack { display: grid; gap: 10px; }
+.ok-title { display: flex; align-items: center; gap: 10px; margin: 4px 2px 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+.ok-title svg { flex: none; }
+.ok-sub { margin: 0 2px 14px; color: var(--muted); font-size: 15px; }
+.working p { margin: 0; font-size: 15px; line-height: 1.45; }
+.working p + p { margin-top: 10px; }
+@media (min-width: 900px) {
+  .same-grid { grid-template-columns: 0.78fr 1fr 1fr; gap: 20px; align-items: start; margin-top: 56px; }
+  .same .photo { width: 100%; max-width: none; margin: 0; position: sticky; top: 84px; }
+  .panel { padding: 22px 18px 18px; }
+}
+
+/* 6. Not a score */
+.vs { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; margin-top: 36px; align-items: stretch; }
+.vs > div { border-radius: 18px; padding: 16px 14px 18px; }
+.vs-label { margin: 0 0 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.plain { background: var(--paper-2); color: #625E56; }
+.score { margin: 0; font-size: clamp(40px, 11vw, 96px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #858075; }
+.score span { font-size: 0.42em; letter-spacing: -0.02em; }
+.meh { margin: 14px 0 0; font-size: 14px; line-height: 1.4; }
+.crisp { background: var(--ink); color: #fff; }
+.crisp .vs-label { color: #C9CDA6; }
+.crisp .swap { box-shadow: none; color: var(--ink); padding: 13px 12px 14px; }
+.crisp .swap .do { font-size: 14px; }
+.crisp .swap .why { font-size: 13px; }
+@media (min-width: 900px) {
+  .vs { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
+  .vs > div { padding: 32px 32px 36px; }
+  .vs-label { font-size: 12px; margin-bottom: 24px; }
+  .meh { font-size: 18px; margin-top: 20px; }
+  .crisp .swap { padding: 20px 20px 22px; }
+  .crisp .swap h3 { font-size: 18px; }
+  .crisp .swap .do { font-size: 18px; }
+  .crisp .swap .why { font-size: 16px; }
+}
+
+/* 7. Occasions */
+.occasions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 36px 0 0; padding: 0; list-style: none; }
+.occasions li { background: var(--card); border-radius: 14px; padding: 16px 15px 18px; }
+.occasions b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.occasions span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); line-height: 1.35; }
+.own { margin: 18px 0 0; font-size: 16px; color: var(--muted); }
+@media (min-width: 900px) {
+  .occasions { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .occasions li { padding: 26px 24px 28px; }
+  .occasions b { font-size: 22px; }
+  .occasions span { font-size: 16px; }
+  .own { font-size: 18px; margin-top: 24px; }
+}
+
+/* 8. Private */
+.private { background: var(--card); }
+.points { display: grid; gap: 26px; margin: 36px 0 0; padding: 0; list-style: none; }
+.points li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; align-content: start; }
+.ico { width: 44px; height: 44px; border-radius: 12px; background: var(--olive-soft); color: var(--olive); display: flex; align-items: center; justify-content: center; }
+.points b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin-top: 1px; }
+.points div span { display: block; color: var(--muted); font-size: 15.5px; margin-top: 2px; }
+@media (min-width: 900px) {
+  .points { grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
+  .points li { grid-template-columns: 1fr; gap: 18px; }
+  .points b { font-size: 21px; }
+  .points div span { font-size: 17px; }
+}
+
+/* 9. Pricing */
+.price-body { font-size: clamp(18px, 2.4vw, 24px); line-height: 1.45; margin: 18px 0 0; max-width: 30em; color: var(--muted); }
+.price-body strong { color: var(--ink); font-weight: 600; }
+
+.split { display: block; }
+@media (min-width: 900px) {
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+  .split > h2 { position: sticky; top: 96px; }
+  .split .price-body, .split .faq-list { margin-top: 10px; }
+}
+
+/* 10. FAQ */
+.faq { border-top: 1px solid var(--line); }
+.faq-list { margin-top: 28px; border-top: 1px solid var(--line); max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 2px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-3px) rotate(45deg); transition: transform .2s ease; }
+.faq details[open] summary::after { transform: translateY(3px) rotate(-135deg); }
+.faq details p { margin: -6px 2px 22px; color: var(--muted); font-size: 16px; max-width: 40em; }
+@media (min-width: 900px) {
+  .faq summary { font-size: 21px; padding: 26px 2px; }
+  .faq details p { font-size: 18px; }
+}
+
+/* 11. Final CTA */
+.final { background: var(--ink); color: #fff; text-align: center; }
+.final h2 { margin: 0 auto; max-width: 11em; }
+.final .store { margin-top: 32px; box-shadow: 0 0 0 1px rgba(255,255,255,0.25); }
+.final .small { color: #B8B4AA; }
+
+/* 12. Footer */
+footer { background: var(--ink); color: #B8B4AA; font-size: 14px; padding: 0 0 40px; }
+footer .wrap { border-top: 1px solid #2C2A25; padding-top: 26px; }
+footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; }
+footer nav a { color: #F3F0E9; text-decoration: none; }
+footer nav a:hover { text-decoration: underline; }
+footer span { margin: 0 10px; color: #6E6A61; }
+footer p a { color: #F3F0E9; text-decoration: none; }
+footer p a:hover { text-decoration: underline; }
+footer p { margin: 12px 0 0; }
+
+/* Motion: fade and slide in once. Off for reduced motion and without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .hero .chip, .js .hero .tag { animation: pop .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, .2s); }
+  @keyframes pop { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+}
 </style>
 </head>
 <body>
-<header>
+
+<header class="bar" id="bar">
   <div class="wrap">
-    <a class="brand" href="./"><img src="icon.png" alt="">Second Look</a>
+    <a class="brand" href="./"><img src="apple-touch-icon.png" alt="" width="26" height="26">Second Look</a>
+    <a class="get" href="https://apps.apple.com/us/app/second-look-outfit-check/id6813680509">Get the app</a>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Out now on iPhone</p>
-        <h1>See exactly what to change.</h1>
-        <p class="lede">Snap your outfit, say where you're headed, and Second Look tells you exactly what to swap before you walk out the door. Made for guys.</p>
-        <a class="store" href="https://apps.apple.com/us/app/second-look-outfit-check/id6813680509" aria-label="Download Second Look on the App Store"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
-      </div>
-      <div class="shot"><img src="img/result.jpg" alt="Second Look result screen: swap the light-wash jeans for dark jeans, swap the sneakers for clean white leather sneakers or dark brown loafers." width="665" height="1400"></div>
-    </section>
-  </div>
-
-  <section class="how">
+  <!-- 2. Hero -->
+  <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <h2>How it works</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="shot"><img src="img/home.jpg" alt="Second Look camera screen with a Take Photo button" width="665" height="585" loading="lazy"></div>
-          <span class="num">1</span>
-          <h3>Snap your outfit</h3>
-          <p>A mirror selfie or a full-body photo.</p>
+      <div class="hero-text">
+        <p class="kicker">Outfit check for guys</p>
+        <h1 id="hero-title">Know it works before you walk out.</h1>
+        <p class="lede">Snap your outfit, tell it where you’re headed, and get the exact swaps that make it better. Not a score.</p>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source type="image/webp" srcset="img/hoodie-640.webp 640w, img/hoodie-896.webp 896w" sizes="(min-width: 900px) 520px, 100vw">
+          <img src="img/hoodie-896.jpg" srcset="img/hoodie-640.jpg 640w, img/hoodie-896.jpg 896w" sizes="(min-width: 900px) 520px, 100vw" width="896" height="1200" alt="Example outfit: a grey hoodie, light-wash ripped jeans and grey runners, with three suggested swaps pinned to it." fetchpriority="high" decoding="async">
+        </picture>
+        <span class="tag" style="--d:.15s">Going on a date · Smart Casual</span>
+        <span class="chip r" style="--y:30%;--d:.35s"><small>Hoodie <span class="arrow" aria-hidden="true">→</span><span class="sr"> to</span></small><b>knit or overshirt</b></span>
+        <span class="chip l" style="--y:62%;--d:.5s"><small>Light-wash <span class="arrow" aria-hidden="true">→</span><span class="sr"> to</span></small><b>dark jeans</b></span>
+        <span class="chip r" style="--y:88%;--d:.65s"><small>Runners <span class="arrow" aria-hidden="true">→</span><span class="sr"> to</span></small><b>white leather sneakers</b></span>
+      </figure>
+      <div class="hero-cta">
+        <a class="store" href="https://apps.apple.com/us/app/second-look-outfit-check/id6813680509"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52"></a>
+        <p class="small">Free to try. iPhone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The moment -->
+  <section class="band moment" aria-labelledby="moment-title">
+    <div class="wrap">
+      <h2 id="moment-title" class="reveal">7:52pm. Dinner’s at 8.</h2>
+      <p class="lede reveal">You’re at the mirror and something feels off. You just can’t tell what.</p>
+      <ul class="options">
+        <li class="reveal" style="--d:0s"><b>Ask friends.</b>“Looks good.” They’re being nice.</li>
+        <li class="reveal" style="--d:.08s"><b>Post on Reddit.</b>Brutal, and three hours too late.</li>
+        <li class="reveal" style="--d:.16s"><b>Book a stylist.</b>$75 to $300 a session.</li>
+        <li class="reveal" style="--d:.24s"><b>Guess.</b>And spend the night second-guessing it.</li>
+      </ul>
+      <p class="closer reveal">Or get a second look in under a minute.</p>
+    </div>
+  </section>
+
+  <!-- 4. How it works -->
+  <section class="band how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title" class="reveal">How it works.</h2>
+      <ol class="steps" tabindex="0" aria-label="How it works, three steps">
+        <li class="step reveal" style="--d:0s">
+          <picture>
+            <source type="image/webp" srcset="img/step-1.webp">
+            <img src="img/step-1.jpg" width="640" height="800" loading="lazy" decoding="async" alt="Second Look camera screen framing a full-body photo of the outfit, head to shoes.">
+          </picture>
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Snap it.</h3>
+          <p>A mirror selfie or a full-body photo, head to shoes.</p>
+        </li>
+        <li class="step reveal" style="--d:.1s">
+          <picture>
+            <source type="image/webp" srcset="img/step-2.webp">
+            <img src="img/step-2.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Where are you headed screen, with going on a date typed in and six occasions to pick from.">
+          </picture>
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Say where you’re headed.</h3>
+          <p>Pick an occasion, or just type “first date” or “client dinner”.</p>
+        </li>
+        <li class="step reveal" style="--d:.2s">
+          <picture>
+            <source type="image/webp" srcset="img/step-3.webp">
+            <img src="img/step-3.jpg" width="640" height="800" loading="lazy" decoding="async" alt="Smart Casual results: swap the light-wash jeans for dark jeans, and swap the sneakers for clean white leather sneakers or dark brown loafers, each with the reason.">
+          </picture>
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Get the swaps.</h3>
+          <p>One clear change per card, with the reason. When something already works, it tells you that too.</p>
+        </li>
+      </ol>
+      <p class="swipe" aria-hidden="true">Swipe for all three steps</p>
+    </div>
+  </section>
+
+  <!-- 5. Same outfit, different answer -->
+  <section class="band same" aria-labelledby="same-title">
+    <div class="wrap">
+      <h2 id="same-title" class="reveal">Same outfit. Different answer.</h2>
+      <p class="lede reveal">What works for a night out can miss at the office. Second Look judges your outfit for where you’re actually going.</p>
+      <div class="same-grid">
+        <figure class="photo reveal">
+          <picture>
+            <source type="image/webp" srcset="img/hoodie-640.webp">
+            <img src="img/hoodie-640.jpg" width="640" height="857" loading="lazy" decoding="async" alt="The same outfit: grey hoodie, light-wash ripped jeans and grey runners.">
+          </picture>
+        </figure>
+        <div class="panel reveal" style="--d:.1s">
+          <div class="panel-head"><h3>Going on a date</h3><span class="occ">Smart Casual</span></div>
+          <div class="stack">
+            <article class="swap"><h4>Jeans</h4><span class="cat">Formality</span><p class="do">Swap the light-wash jeans for dark jeans.</p><p class="why">Light-wash jeans read more streetwear than smart casual.</p></article>
+            <article class="swap"><h4>Sneakers</h4><span class="cat">Formality</span><p class="do">Swap the sneakers for clean white leather sneakers or dark brown loafers.</p><p class="why">Mesh sneakers read more athletic than smart casual.</p></article>
+            <article class="swap"><h4>Sweatshirt</h4><span class="cat">Formality</span><p class="do">Swap the sweatshirt for an overshirt or knit in white.</p><p class="why">A hooded sweatshirt reads more streetwear than smart casual, and a knit adds a polished piece.</p></article>
+          </div>
         </div>
-        <div class="step">
-          <div class="shot"><img src="img/headed.jpg" alt="Picking where you're headed: smart casual, night out, business casual and more" width="665" height="693" loading="lazy"></div>
-          <span class="num">2</span>
-          <h3>Say where you're headed</h3>
-          <p>A date, a night out, work, a wedding.</p>
-        </div>
-        <div class="step">
-          <div class="shot"><img src="img/retake.jpg" alt="Exact swaps for each piece of the outfit" width="665" height="714" loading="lazy"></div>
-          <span class="num">3</span>
-          <h3>Get exact swaps, not a score</h3>
-          <p>Which piece to change, what to wear instead, and why.</p>
+        <div class="panel reveal" style="--d:.2s">
+          <div class="panel-head"><h3>Hanging out</h3><span class="occ">Streetwear</span></div>
+          <p class="ok-title"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#59612F"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing to fix here.</p>
+          <p class="ok-sub">Here’s what’s working.</p>
+          <div class="swap working">
+            <p>The relaxed grey hoodie plays against the slim jeans for a controlled volume contrast.</p>
+            <p>Grey low-top sneakers echo the hoodie’s tone, keeping the palette quiet and anchoring the look.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="again">
+  <!-- 6. Not a score -->
+  <section class="band" aria-labelledby="score-title">
     <div class="wrap">
-      <h2>Check your outfit before you head out.</h2>
-      <p class="lede">Second Look is out now on the App Store.</p>
-      <a class="store" href="https://apps.apple.com/us/app/second-look-outfit-check/id6813680509" aria-label="Download Second Look on the App Store"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+      <h2 id="score-title" class="reveal">Other apps give you a number. We give you the fix.</h2>
+      <div class="vs">
+        <div class="plain reveal">
+          <p class="vs-label">A typical rating app</p>
+          <p class="score">6.5<span>/10</span></p>
+          <p class="meh">“Looks good, maybe try different shoes.”</p>
+        </div>
+        <div class="crisp reveal" style="--d:.12s">
+          <p class="vs-label">Second Look</p>
+          <article class="swap"><h3>Jeans</h3><span class="cat">Formality</span><p class="do">Swap the light-wash jeans for dark jeans.</p><p class="why">Light-wash jeans read more streetwear than smart casual.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Occasions -->
+  <section class="band" aria-labelledby="occ-title" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="occ-title" class="reveal">Dressed for where you’re going.</h2>
+      <ul class="occasions">
+        <li class="reveal" style="--d:0s"><b>Streetwear</b><span>Hoodies, sneakers, loose cuts</span></li>
+        <li class="reveal" style="--d:.05s"><b>Smart Casual</b><span>Dinner, drinks, a date</span></li>
+        <li class="reveal" style="--d:.1s"><b>Night Out</b><span>Bars, clubs, parties</span></li>
+        <li class="reveal" style="--d:.15s"><b>Business Casual</b><span>Office, meetings, no tie</span></li>
+        <li class="reveal" style="--d:.2s"><b>Formal</b><span>Suits, dressed up</span></li>
+        <li class="reveal" style="--d:.25s"><b>Old Money</b><span>Classic, no logos</span></li>
+      </ul>
+      <p class="own reveal">Or type it in your own words.</p>
+    </div>
+  </section>
+
+  <!-- 8. Private by design -->
+  <section class="band private" aria-labelledby="private-title">
+    <div class="wrap">
+      <p class="kicker">Private by design</p>
+      <h2 id="private-title" class="reveal">Your photos stay yours.</h2>
+      <ul class="points">
+        <li class="reveal" style="--d:0s">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+          <div><b>Never stored.</b><span>Your photo is read by AI and not kept on our servers.</span></div>
+        </li>
+        <li class="reveal" style="--d:.1s">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+          <div><b>History stays on your phone.</b><span>Not in the cloud.</span></div>
+        </li>
+        <li class="reveal" style="--d:.2s">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5L4 6l-1.5 5 3 1V21h13v-9l3-1L20 6l-5-2.5c-.5 1.4-1.6 2.3-3 2.3s-2.5-.9-3-2.3z"/></svg></span>
+          <div><b>Clothes only.</b><span>Feedback is about your outfit, never your body or face.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. Pricing -->
+  <section class="band" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="split">
+      <h2 id="price-title" class="reveal">Free to try.</h2>
+      <p class="price-body reveal"><strong>Your first scans are free.</strong> After that: <strong>$3.99 a week</strong>, <strong>$9.99 a month</strong>, or <strong>$69.99 a year</strong>. Cancel anytime in your Apple settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section class="band faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="split">
+      <h2 id="faq-title" class="reveal">FAQ</h2>
+      <div class="faq-list">
+        <details><summary>Is it free?</summary><p>Your first scans are free, no card needed. After that it’s a subscription, and you can cancel anytime.</p></details>
+        <details><summary>Who is it for?</summary><p>Guys who want to look right for where they’re going. This version is built for menswear.</p></details>
+        <details><summary>How long does a scan take?</summary><p>Usually 10 to 20 seconds.</p></details>
+        <details><summary>Do you keep my photos?</summary><p>No. Your photo is analyzed and never stored on our servers. History stays on your phone.</p></details>
+        <details><summary>Is it on Android?</summary><p>iPhone only for now.</p></details>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Final call to action -->
+  <section class="band final" aria-labelledby="final-title">
+    <div class="wrap">
+      <h2 id="final-title" class="reveal">Get a second look before you head out.</h2>
+      <a class="store" href="https://apps.apple.com/us/app/second-look-outfit-check/id6813680509"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" loading="lazy"></a>
+      <p class="small">Free to try. iPhone.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <nav>
-      <a href="support/">Support</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
+    <nav aria-label="Footer">
+      <a href="support/">Support</a><span aria-hidden="true">·</span>
+      <a href="privacy-policy.html">Privacy Policy</a><span aria-hidden="true">·</span>
       <a href="terms-of-service.html">Terms of Service</a>
     </nav>
-    <p>Waitlist: if you joined before launch, we keep your email and which link you came from only to tell you about Second Look. To be removed, email <a href="mailto:support@secondlookai.app">support@secondlookai.app</a>.</p>
-    <p>For iPhone, in the United States, for ages 16 and up.</p>
+    <p><a href="mailto:support@secondlookai.app">support@secondlookai.app</a><span aria-hidden="true">·</span>© 2026 Second Look</p>
   </div>
 </footer>
 
+<script>
+(function () {
+  var bar = document.getElementById('bar');
+  var onScroll = function () { bar.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
