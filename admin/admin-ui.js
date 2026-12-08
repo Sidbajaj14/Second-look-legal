@@ -292,10 +292,10 @@
     o = o || {};
     if (!rows.length) return empty(o.empty || "Nothing yet in this period.");
     var max = Math.max.apply(null, rows.map(function (r) { return r.value; }));
-    return h("ol", { class: "bars" }, rows.map(function (r) {
+    return h("ol", { class: o.wrap ? "bars wrap" : "bars" }, rows.map(function (r) {
       return h("li", null,
         h("span", { class: "bar-label", text: r.label }),
-        h("span", { class: "bar-track" }, h("span", { class: "bar-fill", style: "width:" + (max ? Math.max(2, (r.value / max) * 100) : 0) + "%" })),
+        h("span", { class: "bar-track" }, h("span", { class: "bar-fill", style: "width:" + (max && r.value ? Math.max(2, (r.value / max) * 100) : 0) + "%" })),
         h("span", { class: "bar-value", text: (o.fmt || n)(r.value) + (r.note ? " " + r.note : "") })
       );
     }));
@@ -360,7 +360,11 @@
 
   function usage(d) {
     var u = d.usage;
-    var labels = u.free_scans.map(function (b) { return String(b.used); });
+    var signups = u.free_scans.reduce(function (t, b) { return t + b.people; }, 0);
+    var freeRows = u.free_scans.map(function (b) {
+      var label = b.used === 0 ? "Signed up, never scanned" : b.used === u.free_limit ? "Used all " + b.used : "Used " + b.used;
+      return { label: label, value: b.people, note: signups ? "(" + pct(b.people / signups) + ")" : "" };
+    });
     return [
       h("div", { class: "tiles" },
         tile({ label: "Finish a first scan", value: pct(u.first_scan_rate), extra: n(u.first_scan_done) + " of " + n(u.signups) + " people who signed up " + rangeWords(), means: "Share of new accounts that finished at least one outfit scan." }),
@@ -369,7 +373,7 @@
         tile({ label: "Retake", value: n(u.retakes), extra: u.retake_rate === null ? "" : pct(u.retake_rate) + " of scans", means: "Times people took a new photo after changing what the first result suggested." })
       ),
       h("div", { class: "panels" },
-        panel("Free scans used", "People who signed up " + rangeWords() + ", by how many of their " + u.free_limit + " free scans they used.", columns(labels, u.free_scans.map(function (b) { return b.people; }), n, function (i) { return labels[i] + " free " + plural(Number(labels[i]), "scan", "scans") + " used"; })),
+        panel("Free scans used", "People who signed up " + rangeWords() + ", by how many of their " + u.free_limit + " free scans they used.", barList(freeRows, { wrap: true })),
         panel("Most picked occasions", "Outfit scans " + rangeWords() + ", by the occasion they were for.", barList(u.occasions.map(function (o) { return { label: o.name + (o.typed_only ? " (typed)" : ""), value: o.count, note: "(" + pct(o.share) + ")" }; }))),
         panel("Top 20 typed occasions", "The words people typed when none of the cards matched. Today only the matched occasion is saved, not the words; Wedding Guest and General above can only be reached by typing.", h("p", { class: "pending-block", text: V12 }))
       ),
