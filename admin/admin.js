@@ -97,7 +97,7 @@
     // Ask the server first, so a non-admin account is turned away before any
     // authenticator setup is offered.
     var probe = await callMetrics({ action: "check" });
-    if (probe.status === 200) return enterApp(probe.json);
+    if (probe.status === 200) return enterApp();
     var code = probe.json && probe.json.code;
     if (probe.status === 429) return signOut("Too many tries. Wait a minute and log in again.");
     if (code !== "needs_mfa" && code !== "mfa_too_old") return signOut(code === "not_admin" ? "This account does not have access." : "Couldn't check this account. Try again.");
@@ -151,15 +151,13 @@
 
   async function afterMfa() {
     var r = await callMetrics({ action: "check" });
-    if (r.status === 200) return enterApp(r.json);
+    if (r.status === 200) return enterApp();
     return signOut(r.status === 429 ? "Too many tries. Wait a minute and log in again." : "Couldn't open the dashboard. Log in again.");
   }
 
   // ---- Signed in ---------------------------------------------------------------
   function stopRefresh() { if (refreshTimer) clearInterval(refreshTimer); refreshTimer = null; }
 
-  // The dashboard screens (Part 3) replace window.SLAdmin.render. Until then
-  // this shows only that the login worked.
   window.SLAdmin = {
     load: async function (body) {
       var r = await callMetrics(body);
@@ -168,26 +166,19 @@
       if (r.status !== 200) return { error: (r.json && r.json.error) || "Couldn't load the numbers." };
       return r.json;
     },
-    render: function (data) {
-      var app = $("app");
-      app.textContent = "";
-      var p = document.createElement("p");
-      p.style.padding = "32px";
-      p.textContent = "Logged in. As of " + new Date(data.as_of).toLocaleString() + ".";
-      app.appendChild(p);
-    },
+    // Replaced by admin-ui.js, which draws the screens.
+    render: function () {},
+    refresh: function () {},
     signOut: function () { return signOut("", true); },
   };
 
-  function enterApp(data) {
+  function enterApp() {
     $("gate").hidden = true;
     $("app").hidden = false;
-    window.SLAdmin.render(data);
+    window.SLAdmin.render();
     stopRefresh();
-    refreshTimer = setInterval(async function () {
-      if (document.hidden) return;
-      var d = await window.SLAdmin.load({ action: "refresh" });
-      if (d && !d.error) window.SLAdmin.render(d);
+    refreshTimer = setInterval(function () {
+      if (!document.hidden) window.SLAdmin.refresh();
     }, REFRESH_MS);
   }
 
