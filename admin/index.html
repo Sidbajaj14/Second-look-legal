@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://claxjeprhgdvwsamfvoi.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Second Look admin</title>
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=8">
+</head>
+<body>
+<main id="gate" class="gate" aria-live="polite">
+  <div class="gate-card">
+    <div class="brand"><img src="../icon.png" alt="" width="36" height="36"><span>Second Look admin</span></div>
+
+    <form id="login-form" class="step" hidden>
+      <h1>Log in</h1>
+      <label>Email<input id="login-email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="login-password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary">Log in</button>
+    </form>
+
+    <form id="enroll-form" class="step" hidden>
+      <h1>Set up your authenticator app</h1>
+      <p class="muted">One time only. Open your authenticator app, add a new account, and scan this code.</p>
+      <img id="enroll-qr" class="qr" alt="Code to scan with your authenticator app">
+      <p class="muted small">Can't scan it? Type this key into the app instead:</p>
+      <code id="enroll-secret" class="secret"></code>
+      <label>6 digit code from the app<input id="enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button type="submit" class="primary">Turn it on</button>
+    </form>
+
+    <form id="mfa-form" class="step" hidden>
+      <h1>Enter your code</h1>
+      <p class="muted">Open your authenticator app and type the 6 digit code for Second Look.</p>
+      <label>6 digit code<input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button type="submit" class="primary">Continue</button>
+    </form>
+
+    <p id="gate-message" class="message" role="status"></p>
+    <button id="gate-signout" type="button" class="link" hidden>Use a different account</button>
+  </div>
+</main>
+
+<div id="app" hidden></div>
+
+<script src="supabase-2.112.3.js"></script>
+<script src="admin.js?v=8"></script>
+<script src="admin-ui.js?v=8"></script>
+</body>
+</html>
