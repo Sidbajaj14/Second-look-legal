@@ -6,9 +6,9 @@
   var SVGNS = "http://www.w3.org/2000/svg";
   var RANGES = [["7", "7 days"], ["30", "30 days"], ["90", "90 days"], ["all", "All time"]];
   var TABS = [
-    { id: "overview", name: "Overview", icon: "M3 12h4l3-8 4 16 3-8h4", line: "The six numbers to check every day." },
+    { id: "overview", name: "Overview", icon: "M3 12h4l3-8 4 16 3-8h4", line: "Who is here right now, then the six numbers to check every day." },
     { id: "growth", name: "Growth", icon: "M4 19V9m6 10V5m6 14v-7m4 7H2", line: "How many people find Second Look, download it and make an account." },
-    { id: "usage", name: "Usage", icon: "M12 3a9 9 0 1 0 9 9M12 3v9h9", line: "What people do once they are in: scans, free scans, occasions and coming back." },
+    { id: "usage", name: "Usage", icon: "M12 3a9 9 0 1 0 9 9M12 3v9h9", line: "What people do once they are in: scans, free scans, occasions, coming back and deleting their account." },
     { id: "money", name: "Money", icon: "M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", line: "Who pays, on which plan, and how much comes in." },
     { id: "quality", name: "Quality", icon: "M7 10v11M2 10h5l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2l-2 8a2 2 0 0 1-2 2H7", line: "Whether the advice lands: thumbs, failed scans and how long a scan takes." },
     { id: "costs", name: "Costs", icon: "M3 3v18h18M7 15l4-4 3 3 5-6", line: "What the AI costs to run, next to what comes in." },
@@ -70,6 +70,7 @@
     var d = new Date(iso), sameYear = d.getFullYear() === new Date().getFullYear();
     return d.toLocaleString("en-US", { month: "short", day: "numeric", year: sameYear ? undefined : "numeric", hour: "numeric", minute: "2-digit" });
   }
+  function longDay(day) { var d = new Date(day + "T12:00:00Z"); return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }); }
   function dateOnly(iso) { return iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""; }
   function plural(k, one, many) { return k === 1 ? one : many; }
 
@@ -111,6 +112,7 @@
       h("h3", { text: o.label }),
       o.pending ? h("p", { class: "value muted-value", text: o.pending }) : h("p", { class: "value", text: o.value }),
       o.extra ? h("p", { class: "extra", text: o.extra }) : null,
+      o.small ? h("p", { class: "small-line", text: o.small }) : null,
       o.trend || null,
       h("p", { class: "means", text: o.means }),
       o.badge ? h("span", { class: "badge", text: o.badge }) : null
@@ -314,10 +316,33 @@
 
   // ---- Tabs ---------------------------------------------------------------------------
 
+  // Live counts, not tied to the date range. Shared by Overview and Users.
+  function countingSince(p) {
+    return p.log_started_on ? "Counting since " + longDay(p.log_started_on) : "Counting starts once the deletion log is switched on";
+  }
+  function currentUsersTile(p) {
+    return tile({ label: "Current users", value: n(p.current), extra: "+" + n(p.new_today) + " today", small: n(p.signed_up_all_time) + " signed up all time, " + n(p.deleted) + " deleted", means: "Accounts that exist right now. Deleted accounts are gone; your own and test accounts are left out." });
+  }
+  function deletionsTile(p) {
+    return tile({ label: "Total deletions", value: n(p.deleted), extra: p.deleted ? "+" + n(p.deleted_today) + " today" : countingSince(p), small: p.deleted ? countingSince(p) : null, means: "Accounts that were deleted. Only the date and a few counts are kept, never who it was." });
+  }
+  function rightNow(p, withActive) {
+    return [
+      h("h2", { class: "row-label", text: "Right now" }),
+      h("div", { class: "tiles three" },
+        currentUsersTile(p),
+        deletionsTile(p),
+        withActive ? tile({ label: "Active users", value: n(p.active_7d), extra: n(p.active_30d) + " in the last 30 days", means: "People who finished at least one outfit scan in the last 7 days." }) : null
+      ),
+    ];
+  }
+
   function overview(d) {
     var o = d.overview;
     var rc = o.subscribers.rc;
     return [
+      rightNow(o.people, true),
+      h("h2", { class: "row-label", text: rangeWords().charAt(0).toUpperCase() + rangeWords().slice(1) }),
       h("div", { class: "tiles six" },
         tile({ label: "New users", value: n(o.new_users.today) + " today", extra: n(o.new_users.week) + " in the last 7 days", trend: trend(o.new_users.week, o.new_users.prev_week, { vs: "vs the 7 days before" }), means: "People who made an account. Your own and test accounts are left out." }),
         tile({ label: "Scans", value: n(o.scans.today) + " today", extra: o.scans.per_active_person === null ? "No scans " + rangeWords() : n1(o.scans.per_active_person) + " per active person " + rangeWords(), trend: trend(o.scans.range, o.scans.prev_range), means: "Outfit scans finished. An active person finished at least one." }),
@@ -376,6 +401,28 @@
         panel("Free scans used", "People who signed up " + rangeWords() + ", by how many of their " + u.free_limit + " free scans they used.", barList(freeRows, { wrap: true })),
         panel("Most picked occasions", "Outfit scans " + rangeWords() + ", by the occasion they were for.", barList(u.occasions.map(function (o) { return { label: o.name + (o.typed_only ? " (typed)" : ""), value: o.count, note: "(" + pct(o.share) + ")" }; }))),
         panel("Top 20 typed occasions", "The words people typed when none of the cards matched. Today only the matched occasion is saved, not the words; Wedding Guest and General above can only be reached by typing.", h("p", { class: "pending-block", text: V12 }))
+      ),
+      deletionsSection(u.deletions),
+    ];
+  }
+
+  function deletionsSection(x) {
+    var since = countingSince(x);
+    var head = h("h2", { class: "row-label", text: "Account deletions" });
+    if (!x.log_started_on) return [head, h("div", { class: "panels" }, panel("Accounts deleted", null, empty(since + ".")))];
+    var none = "No accounts deleted " + rangeWords() + ". " + since + ".";
+    var rows = function (list) {
+      return list.map(function (g) { return { label: g.label, value: g.count, note: x.range ? "(" + pct(g.count / x.range) + ")" : "" }; });
+    };
+    var group = function (title, means, list) { return panel(title, means, x.range ? barList(rows(list), { wrap: true }) : empty(none)); };
+    return [
+      head,
+      panel("Accounts deleted by day", n(x.range) + " " + plural(x.range, "account", "accounts") + " deleted " + rangeWords() + ". " + since + ". Only the date and the counts below are kept, never who it was.", x.range ? columns(state.data.series.days.map(shortDay), x.daily, n) : empty(none), { wide: true }),
+      h("div", { class: "panels two" },
+        group("How long they had the account", "Days from sign-up to deleting.", x.by_age),
+        group("Scans before deleting", "Outfit scans they finished.", x.by_scans),
+        group("Ever paid", "Whether they ever had a paid plan. Test purchases don't count.", x.by_paid),
+        group("Sign-in method", "How they signed in.", x.by_method)
       ),
     ];
   }
@@ -509,13 +556,14 @@
       ["scans:-1", "Most scans"], ["free_used:-1", "Most free scans used"], ["email:1", "Email A to Z"], ["plan:1", "Plan A to Z"], ["method:1", "Sign-in method"],
     ].map(function (o) { return h("option", { value: o[0], text: o[1] }); }));
     var exportBtn = h("button", { type: "button", class: "secondary", onclick: function () { exportCsv(rows()); } }, "Export CSV");
+    var top = rightNow(d.overview.people, false);
     var out = panel("Accounts", null, h("div", null,
       h("div", { class: "table-tools" }, search, sortPick, exportBtn),
       count,
       h("div", { class: "table-wrap" }, h("table", { class: "users" }, h("thead", null, head), body))
     ), { wide: true });
     fill();
-    return [out];
+    return [top, out];
   }
 
   function exportCsv(list) {
