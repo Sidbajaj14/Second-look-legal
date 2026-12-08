@@ -175,6 +175,8 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
 .table-tools input { flex: 1 1 260px; width: auto; padding: 10px 12px; font-size: 15px; }
 button.secondary { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 600; cursor: pointer; }
 .users td { white-space: nowrap; }
+.users td.email-cell { white-space: normal; overflow-wrap: anywhere; min-width: 200px; }
+.users td.email-cell .tag { white-space: nowrap; }
 .email { margin-right: 8px; }
 .tag { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: 11px; font-weight: 600; }
 

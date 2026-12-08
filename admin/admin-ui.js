@@ -177,6 +177,7 @@
       var max = 0;
       series.forEach(function (sr) { sr.values.forEach(function (v) { if (v !== null && v > max) max = v; }); });
       var top = niceMax(max);
+      L = Math.max(L, 14 + 7 * [0, 1, 2, 3, 4].reduce(function (m, g) { return Math.max(m, String(fmt((top * g) / 4)).length); }, 0));
       var X = function (i) { return L + (days.length <= 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (days.length - 1)); };
       var Y = function (v) { return T + (H - T - B) * (1 - v / top); };
       var svg = s("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": series.map(function (x) { return x.name; }).join(" and ") + " by day" });
@@ -244,6 +245,7 @@
       var W = Math.max(280, wrap.clientWidth || 600), H = 200, L = 36, R = 8, T = 18, B = 26;
       var max = Math.max.apply(null, values.map(function (v) { return v || 0; }).concat([0]));
       var top = niceMax(max, fraction);
+      L = Math.max(L, 14 + 7 * [0, 1, 2, 3, 4].reduce(function (m, g) { return Math.max(m, String(fmt((top * g) / 4)).length); }, 0));
       var Y = function (v) { return T + (H - T - B) * (1 - v / top); };
       var bw = (W - L - R) / values.length;
       var svg = s("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img" });
