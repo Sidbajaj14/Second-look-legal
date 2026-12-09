@@ -13,7 +13,9 @@
     { id: "quality", name: "Quality", icon: "M7 10v11M2 10h5l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2l-2 8a2 2 0 0 1-2 2H7", line: "Whether the advice lands: thumbs, failed scans and how long a scan takes." },
     { id: "costs", name: "Costs", icon: "M3 3v18h18M7 15l4-4 3 3 5-6", line: "What the AI costs to run, next to what comes in." },
     { id: "users", name: "Users", icon: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8", line: "Every account, searchable. Export to a spreadsheet with Export CSV." },
+    { id: "bonus", name: "Bonus scans", icon: "M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z", line: "Give one person extra free scans on top of everyone's free scans." },
   ];
+  var MAX_GRANT = 50;
   var APPLE_NOTE = "From Apple, updated daily, 1 to 2 days behind";
   var V12 = "Starts recording in 1.2";
 
@@ -583,7 +585,70 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
-  var VIEWS = { overview: overview, growth: growth, usage: usage, money: moneyTab, quality: quality, costs: costs, users: users };
+  // ---- Bonus scans ------------------------------------------------------------------------
+  // The address stays in this page's memory only, never in storage. The
+  // server hashes it and keeps the hash and the amount, never the address.
+  var grant = { email: "", amount: "", confirming: false, busy: false, error: null, result: null };
+  function bonus() {
+    var email = h("input", { type: "email", autocomplete: "off", spellcheck: "false", value: grant.email, oninput: function (e) { grant.email = e.target.value; grant.confirming = false; grant.error = null; } });
+    var amount = h("input", { type: "number", inputmode: "numeric", min: "1", max: String(MAX_GRANT), step: "1", value: grant.amount, oninput: function (e) { grant.amount = e.target.value; grant.confirming = false; grant.error = null; } });
+    function check() {
+      var em = grant.email.trim(), am = Number(grant.amount);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return "Enter their email address.";
+      if (!Number.isInteger(am) || am < 1 || am > MAX_GRANT) return "Enter a whole number from 1 to " + MAX_GRANT + ".";
+      return null;
+    }
+    async function send() {
+      grant.busy = true; grant.error = null; paint();
+      var r = await window.SLAdmin.load({ action: "grant_bonus", email: grant.email.trim(), amount: Number(grant.amount) });
+      grant.busy = false; grant.confirming = false;
+      if (!r) return; // signed out
+      if (r.error) { grant.error = r.error; paint(); return; }
+      grant.result = { email: grant.email.trim(), r: r };
+      grant.email = ""; grant.amount = "";
+      paint();
+    }
+    var form = h("form", { class: "grant-form", onsubmit: function (e) {
+      e.preventDefault();
+      var problem = check();
+      if (problem) { grant.error = problem; paint(); return; }
+      grant.confirming = true; grant.error = null; paint();
+    } },
+      h("label", null, "Their email address", email),
+      h("label", null, "Bonus free scans (1 to " + MAX_GRANT + ")", amount),
+      grant.confirming
+        ? h("div", { class: "grant-confirm" },
+            h("p", { text: "Give " + Number(grant.amount) + " bonus free " + plural(Number(grant.amount), "scan", "scans") + " to " + grant.email.trim() + "?" }),
+            h("div", { class: "grant-buttons" },
+              h("button", { type: "button", class: "primary", disabled: grant.busy, onclick: send }, grant.busy ? "Giving..." : "Yes, give them"),
+              h("button", { type: "button", class: "link", disabled: grant.busy, onclick: function () { grant.confirming = false; paint(); } }, "Cancel")))
+        : h("button", { type: "submit", class: "primary" }, "Give bonus scans"),
+      grant.error ? h("p", { class: "message", role: "status", text: grant.error }) : null
+    );
+    var out = [panel("Give bonus free scans", "Adds to what this person can scan for free, on top of everyone's free scans. It stays if they delete their account and sign up again with the same address. Subscribers are not affected.", form)];
+    if (grant.result) {
+      var r = grant.result.r;
+      var lines = [
+        h("p", { class: "grant-done", text: "Done. " + grant.result.email + " got " + r.granted + " bonus free " + plural(r.granted, "scan", "scans") + "." }),
+        h("ul", { class: "grant-facts" },
+          h("li", { text: "Free scans in total: " + (r.total_allowance === null ? "can't read the setting right now" : r.total_allowance + " (" + r.free_scan_limit + " for everyone + " + r.bonus_free_scans + " bonus)") }),
+          h("li", { text: "Free scans used: " + r.scans_used }),
+          r.remaining === null ? null : h("li", { text: "Free scans left: " + r.remaining })),
+        h("p", { class: "note", text: r.account_found
+          ? (r.sign_in === "apple" ? "They have an account with Sign in with Apple; it covers that too." : "They have an account with this address.")
+          : "No account uses this address yet. The scans will be there when they sign up with it." }),
+      ];
+      out.push(panel("Last grant", null, h("div", null, lines)));
+    }
+    out.push(panel("Good to know", null, h("ul", { class: "grant-facts" },
+      h("li", { text: "Gmail addresses with dots or a +tag count as the same person." }),
+      h("li", { text: "Someone using Sign in with Apple with Hide My Email has a private relay address. Copy it from the Users tab." }),
+      h("li", { text: "Every grant is logged with a one-way code for the address and the amount, never the address itself." }),
+      h("li", { text: "One grant is at most " + MAX_GRANT + ". Give more in a second grant if you mean it." }))));
+    return out;
+  }
+
+  var VIEWS = { overview: overview, growth: growth, usage: usage, money: moneyTab, quality: quality, costs: costs, users: users, bonus: bonus };
 
   // ---- Shell --------------------------------------------------------------------------
   var root, main, asOf, status, navButtons = {};
@@ -677,7 +742,7 @@
     var keepScroll = window.scrollY;
     state.data = d;
     stamp();
-    if (!(quiet && state.tab === "users" && document.activeElement && document.activeElement.type === "search")) paint();
+    if (!(quiet && state.tab === "bonus") && !(quiet && state.tab === "users" && document.activeElement && document.activeElement.type === "search")) paint();
     if (quiet) window.scrollTo(0, keepScroll);
   }
 
@@ -687,5 +752,5 @@
     refresh();
   };
   window.SLAdmin.refresh = function () { return refresh(true); };
-  window.addEventListener("sl-admin-signed-out", function () { state.data = null; state.usersQuery = ""; hideTip(); });
+  window.addEventListener("sl-admin-signed-out", function () { state.data = null; state.usersQuery = ""; grant = { email: "", amount: "", confirming: false, busy: false, error: null, result: null }; hideTip(); });
 })();

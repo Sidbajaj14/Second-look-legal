@@ -221,3 +221,11 @@ button.secondary { padding: 10px 16px; border: 1px solid var(--line); border-rad
   .tiles { grid-template-columns: 1fr; }
   .segmented button { padding: 7px 10px; }
 }
+
+/* Bonus scans */
+.grant-form { display: grid; gap: 14px; max-width: 420px; }
+.grant-form input { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg, transparent); color: inherit; }
+.grant-confirm p { margin: 0 0 10px; font-size: 14px; }
+.grant-buttons { display: flex; gap: 14px; align-items: center; }
+.grant-done { margin: 0 0 8px; font-weight: 600; }
+.grant-facts { margin: 0 0 8px; padding-left: 18px; font-size: 14px; line-height: 1.6; }
