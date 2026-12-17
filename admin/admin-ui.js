@@ -534,7 +534,8 @@
           h("td", { "data-label": "Last active", text: u.last_active ? dateTime(u.last_active) : "Never" })
         ));
       });
-      count.textContent = list.length + " of " + d.users.length + " " + plural(d.users.length, "account", "accounts") + ". Team accounts (yours, Apple's review account and test accounts) are listed but left out of every other number.";
+      count.textContent = list.length + " of " + d.users.length + " " + plural(d.users.length, "account", "accounts") + ". Team accounts (yours, Apple's review account and test accounts) are listed but left out of every other number." +
+        (d.unconfirmed_left_out ? " " + n(d.unconfirmed_left_out) + " " + plural(d.unconfirmed_left_out, "email was", "emails were") + " sent a code that was never entered, usually a mistyped address; " + plural(d.unconfirmed_left_out, "it isn't", "they aren't") + " an account and " + plural(d.unconfirmed_left_out, "isn't", "aren't") + " listed or counted." : "");
       sortPick.value = state.usersSort.key + ":" + state.usersSort.dir;
       head.querySelectorAll("th").forEach(function (th) {
         var on = th.dataset.key === state.usersSort.key;
