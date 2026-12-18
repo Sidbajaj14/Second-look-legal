@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=11">
+<link rel="stylesheet" href="admin.css?v=12">
 </head>
 <body>
 <main id="gate" class="gate" aria-live="polite">
@@ -24,6 +24,8 @@
       <h1>Log in</h1>
       <label>Email<input id="login-email" type="email" autocomplete="username" required></label>
       <label>Password<input id="login-password" type="password" autocomplete="current-password" required></label>
+      <label class="check"><input id="login-remember" type="checkbox"> Keep me logged in on this device for 30 days</label>
+      <p class="muted small-print">Only on your own phone or computer. You won't be asked for the password or the 6 digit code again here until the 30 days are up or you log out.</p>
       <button type="submit" class="primary">Log in</button>
     </form>
 
@@ -52,7 +54,7 @@
 <div id="app" hidden></div>
 
 <script src="supabase-2.112.3.js"></script>
-<script src="admin.js?v=11"></script>
-<script src="admin-ui.js?v=11"></script>
+<script src="admin.js?v=12"></script>
+<script src="admin-ui.js?v=12"></script>
 </body>
 </html>

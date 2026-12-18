@@ -11,9 +11,31 @@
   var IDLE_LIMIT_MS = 30 * 60 * 1000;
   var REFRESH_MS = 60 * 1000;
   var ACTIVITY_KEY = "sl-admin-last-activity";
+  // "Keep me logged in on this device for 30 days": the login is kept in this
+  // browser's local storage until REMEMBER_KEY's time passes (the server also
+  // stops accepting the authenticator step after 30 days). Otherwise it lives
+  // in this tab only and ends after 30 idle minutes, as before.
+  var REMEMBER_KEY = "sl-admin-remember-until";
+  var REMEMBER_MS = 30 * 24 * 60 * 60 * 1000;
+
+  function rememberedUntil() { try { return Number(localStorage.getItem(REMEMBER_KEY) || 0); } catch (e) { return 0; } }
+  function remembered() { return rememberedUntil() > Date.now(); }
+  function forgetDevice() {
+    try {
+      localStorage.removeItem(REMEMBER_KEY);
+      for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf("sl-admin-auth") === 0) localStorage.removeItem(k); }
+    } catch (e) { /* storage off */ }
+  }
+  if (rememberedUntil() && !remembered()) forgetDevice(); // the 30 days are up
+  // Supabase keeps the login wherever this says: this device, or this tab.
+  var authStore = {
+    getItem: function (k) { try { return (remembered() ? localStorage : sessionStorage).getItem(k); } catch (e) { return null; } },
+    setItem: function (k, v) { try { (remembered() ? localStorage : sessionStorage).setItem(k, v); } catch (e) { /* storage off */ } },
+    removeItem: function (k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) { /* storage off */ } },
+  };
 
   var sb = window.supabase.createClient(SUPABASE_URL, PUBLISHABLE_KEY, {
-    auth: { storage: window.sessionStorage, storageKey: "sl-admin-auth", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+    auth: { storage: authStore, storageKey: "sl-admin-auth", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
   });
 
   var $ = function (id) { return document.getElementById(id); };
@@ -50,6 +72,7 @@
     return function () { var n = Date.now(); if (n - last > ms) { last = n; fn(); } };
   }
   function checkIdle() {
+    if (remembered()) return;
     if (idleFor() > IDLE_LIMIT_MS) signOut("Logged out after 30 minutes without activity.", true);
   }
   setInterval(checkIdle, 15000);
@@ -59,6 +82,7 @@
     stopRefresh();
     enrolling = null;
     try { await sb.auth.signOut({ scope: "local" }); } catch (e) { /* already gone */ }
+    forgetDevice();
     try { sessionStorage.removeItem(ACTIVITY_KEY); } catch (e) { /* storage off */ }
     window.dispatchEvent(new CustomEvent("sl-admin-signed-out"));
     show("login-form", message, ok);
@@ -85,6 +109,9 @@
     e.preventDefault();
     busy("login-form", true);
     $("gate-message").textContent = "";
+    // Decide where the login is kept before Supabase writes it.
+    forgetDevice();
+    if ($("login-remember").checked) { try { localStorage.setItem(REMEMBER_KEY, String(Date.now() + REMEMBER_MS)); } catch (e) { /* storage off */ } }
     var r = await sb.auth.signInWithPassword({ email: $("login-email").value.trim(), password: $("login-password").value });
     $("login-password").value = "";
     busy("login-form", false);
@@ -184,7 +211,7 @@
 
   // ---- Start -----------------------------------------------------------------
   (async function start() {
-    if (idleFor() > IDLE_LIMIT_MS) return signOut("Logged out after 30 minutes without activity.", true);
+    if (!remembered() && idleFor() > IDLE_LIMIT_MS) return signOut("Logged out after 30 minutes without activity.", true);
     var s = (await sb.auth.getSession()).data.session;
     if (!s) return show("login-form");
     touch();
